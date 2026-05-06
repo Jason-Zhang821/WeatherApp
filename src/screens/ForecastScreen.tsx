@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   FlatList,
   Image,
-  ImageBackground,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -111,149 +110,147 @@ export function ForecastScreen() {
   }, [currentCity, setError, setForecast, setLoading]);
 
   return (
-    <ImageBackground
-      source={backgroundImage}
-      style={styles.container}
-      imageStyle={styles.backgroundImage}
-      resizeMode="cover"
-    >
+    <View style={styles.container}>
+      <Image source={backgroundImage} style={styles.backgroundImage} resizeMode="cover" />
       <View style={styles.backgroundOverlay} />
-      <View style={styles.header}>
-        <Text style={styles.title}>5天预报</Text>
-        <Text style={styles.subtitle}>
-          {currentCity ? formatCityName(currentCity) : '请选择城市'}
-        </Text>
-      </View>
+      <View style={styles.content}>
+        <View style={styles.header}>
+          <Text style={styles.title}>5天预报</Text>
+          <Text style={styles.subtitle}>
+            {currentCity ? formatCityName(currentCity) : '请选择城市'}
+          </Text>
+        </View>
 
-      {cities.length > 0 ? (
-        <ScrollView
-          contentContainerStyle={styles.cityTabs}
-          horizontal
-          style={styles.cityTabsScroller}
-          showsHorizontalScrollIndicator={false}
-        >
-          {cities.map((city) => {
-            const isSelected = city.id === currentCity?.id;
-
-            return (
-              <Pressable
-                key={city.id}
-                onPress={() => handleSelectCity(city.id)}
-                style={[
-                  styles.cityTab,
-                  isSelected && styles.selectedCityTab,
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.cityTabText,
-                    isSelected && styles.selectedCityTabText,
-                  ]}
-                  numberOfLines={1}
-                >
-                  {formatCityName(city)}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
-      ) : null}
-
-      {cities.length > 0 ? (
-        <View style={styles.cityListPanel}>
-          <Pressable
-            onPress={() => setIsCityListOpen((value) => !value)}
-            style={styles.cityListToggle}
+        {cities.length > 0 ? (
+          <ScrollView
+            contentContainerStyle={styles.cityTabs}
+            horizontal
+            style={styles.cityTabsScroller}
+            showsHorizontalScrollIndicator={false}
           >
-            <Text style={styles.cityListToggleText}>已添加城市</Text>
-            <Text style={styles.cityListToggleAction}>{isCityListOpen ? '收起' : '展开'}</Text>
-          </Pressable>
+            {cities.map((city) => {
+              const isSelected = city.id === currentCity?.id;
 
-          {isCityListOpen ? (
-            <View style={styles.cityList}>
-              {cities.map((city) => {
-                const isSelected = city.id === currentCity?.id;
-
-                return (
-                  <View
-                    key={city.id}
+              return (
+                <Pressable
+                  key={city.id}
+                  onPress={() => handleSelectCity(city.id)}
+                  style={[
+                    styles.cityTab,
+                    isSelected && styles.selectedCityTab,
+                  ]}
+                >
+                  <Text
                     style={[
-                      styles.cityListRow,
-                      isSelected && styles.selectedCityListRow,
+                      styles.cityTabText,
+                      isSelected && styles.selectedCityTabText,
                     ]}
+                    numberOfLines={1}
                   >
-                    <Pressable
-                      onPress={() => handleSelectCity(city.id)}
-                      style={styles.cityListNameButton}
+                    {formatCityName(city)}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+        ) : null}
+
+        {cities.length > 0 ? (
+          <View style={styles.cityListPanel}>
+            <Pressable
+              onPress={() => setIsCityListOpen((value) => !value)}
+              style={styles.cityListToggle}
+            >
+              <Text style={styles.cityListToggleText}>已添加城市</Text>
+              <Text style={styles.cityListToggleAction}>{isCityListOpen ? '收起' : '展开'}</Text>
+            </Pressable>
+
+            {isCityListOpen ? (
+              <View style={styles.cityList}>
+                {cities.map((city) => {
+                  const isSelected = city.id === currentCity?.id;
+
+                  return (
+                    <View
+                      key={city.id}
+                      style={[
+                        styles.cityListRow,
+                        isSelected && styles.selectedCityListRow,
+                      ]}
                     >
-                      <Text
-                        style={[
-                          styles.cityListName,
-                          isSelected && styles.selectedCityListText,
-                        ]}
-                        numberOfLines={1}
-                      >
-                        {formatCityName(city)}
-                      </Text>
-                    </Pressable>
-
-                    <View style={styles.cityListActions}>
-                      {isSelected ? (
-                        <View style={[styles.cityActionPill, styles.currentCityPill]}>
-                          <Text style={styles.cityActionText}>当前</Text>
-                        </View>
-                      ) : (
-                        <Pressable
-                          onPress={() => handleSelectCity(city.id)}
-                          style={styles.cityActionPill}
-                        >
-                          <Text style={styles.cityActionText}>切换</Text>
-                        </Pressable>
-                      )}
-
                       <Pressable
-                        onPress={() => handleRemoveCity(city.id)}
-                        style={[styles.cityActionPill, styles.deleteCityPill]}
+                        onPress={() => handleSelectCity(city.id)}
+                        style={styles.cityListNameButton}
                       >
-                        <Text style={[styles.cityActionText, styles.deleteCityText]}>删除</Text>
+                        <Text
+                          style={[
+                            styles.cityListName,
+                            isSelected && styles.selectedCityListText,
+                          ]}
+                          numberOfLines={1}
+                        >
+                          {formatCityName(city)}
+                        </Text>
                       </Pressable>
+
+                      <View style={styles.cityListActions}>
+                        {isSelected ? (
+                          <View style={[styles.cityActionPill, styles.currentCityPill]}>
+                            <Text style={styles.cityActionText}>当前</Text>
+                          </View>
+                        ) : (
+                          <Pressable
+                            onPress={() => handleSelectCity(city.id)}
+                            style={styles.cityActionPill}
+                          >
+                            <Text style={styles.cityActionText}>切换</Text>
+                          </Pressable>
+                        )}
+
+                        <Pressable
+                          onPress={() => handleRemoveCity(city.id)}
+                          style={[styles.cityActionPill, styles.deleteCityPill]}
+                        >
+                          <Text style={[styles.cityActionText, styles.deleteCityText]}>删除</Text>
+                        </Pressable>
+                      </View>
                     </View>
-                  </View>
-                );
-              })}
-            </View>
-          ) : null}
-        </View>
-      ) : null}
+                  );
+                })}
+              </View>
+            ) : null}
+          </View>
+        ) : null}
 
-      {error ? (
-        <Text style={styles.errorText}>{error}</Text>
-      ) : null}
+        {error ? (
+          <Text style={styles.errorText}>{error}</Text>
+        ) : null}
 
-      {isLoading && forecast.length === 0 ? (
-        <View style={styles.emptyState}>
-          <ActivityIndicator color="#ffffff" />
-          <Text style={styles.emptyText}>正在加载预报</Text>
-        </View>
-      ) : (
-        <FlatList
-          contentContainerStyle={styles.listContent}
-          data={forecast}
-          keyExtractor={(item) => String(item.dt)}
-          ListEmptyComponent={
-            <View style={styles.emptyState}>
-              <Text style={styles.emptyText}>
-                {currentCity ? '正在等待预报数据，请稍后刷新' : '添加城市后会显示未来 5 天预报'}
-              </Text>
-            </View>
-          }
-          renderItem={({ item }) => (
-            <ForecastRow forecast={item} timezoneOffset={timezoneOffset} />
-          )}
-          showsVerticalScrollIndicator={false}
-        />
-      )}
-    </ImageBackground>
+        {isLoading && forecast.length === 0 ? (
+          <View style={styles.emptyState}>
+            <ActivityIndicator color="#ffffff" />
+            <Text style={styles.emptyText}>正在加载预报</Text>
+          </View>
+        ) : (
+          <FlatList
+            contentContainerStyle={styles.listContent}
+            data={forecast}
+            keyExtractor={(item) => String(item.dt)}
+            ListEmptyComponent={
+              <View style={styles.emptyState}>
+                <Text style={styles.emptyText}>
+                  {currentCity ? '正在等待预报数据，请稍后刷新' : '添加城市后会显示未来 5 天预报'}
+                </Text>
+              </View>
+            }
+            renderItem={({ item }) => (
+              <ForecastRow forecast={item} timezoneOffset={timezoneOffset} />
+            )}
+            showsVerticalScrollIndicator={false}
+          />
+        )}
+      </View>
+    </View>
   );
 }
 
@@ -299,6 +296,13 @@ function ForecastRow({
 
 const styles = StyleSheet.create({
   container: {
+    backgroundColor: '#1f2937',
+    flex: 1,
+    minHeight: '100%',
+    overflow: 'hidden',
+    width: '100%',
+  },
+  content: {
     flex: 1,
     paddingHorizontal: 20,
     paddingTop: 64,

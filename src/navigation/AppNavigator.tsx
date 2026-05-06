@@ -25,6 +25,9 @@ export function AppNavigator() {
           headerShown: false,
           tabBarActiveTintColor: isDark ? '#93c5fd' : '#2563eb',
           tabBarInactiveTintColor: isDark ? '#7b8798' : '#94a3b8',
+          sceneStyle: {
+            backgroundColor: '#1f2937',
+          },
           tabBarStyle: {
             backgroundColor: isDark ? '#111827' : '#ffffff',
             borderTopColor: isDark ? '#253044' : '#e2e8f0',

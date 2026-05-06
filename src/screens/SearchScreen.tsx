@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
-  ImageBackground,
+  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -122,68 +122,66 @@ export function SearchScreen() {
   }
 
   return (
-    <ImageBackground
-      source={backgroundImage}
-      style={styles.container}
-      imageStyle={styles.backgroundImage}
-      resizeMode="cover"
-    >
+    <View style={styles.container}>
+      <Image source={backgroundImage} style={styles.backgroundImage} resizeMode="cover" />
       <View style={styles.backgroundOverlay} />
-      <Text style={styles.title}>城市搜索</Text>
-      <Text style={styles.subtitle}>添加城市后，主页会自动刷新天气</Text>
+      <View style={styles.content}>
+        <Text style={styles.title}>城市搜索</Text>
+        <Text style={styles.subtitle}>添加城市后，主页会自动刷新天气</Text>
 
-      <View style={styles.searchBox}>
-        <TextInput
-          autoCapitalize="words"
-          clearButtonMode="while-editing"
-          onChangeText={setQuery}
-          onSubmitEditing={handleSearch}
-          placeholder="输入城市，例如 盘锦 或 Panjin"
-          placeholderTextColor="rgba(255,255,255,0.62)"
-          returnKeyType="search"
-          style={styles.input}
-          value={query}
-        />
-        <Pressable style={styles.searchButton} onPress={handleSearch}>
-          <Text style={styles.searchButtonText}>搜索</Text>
-        </Pressable>
-      </View>
-
-      {message ? <Text style={styles.message}>{message}</Text> : null}
-
-      {isSearching ? (
-        <View style={styles.loading}>
-          <ActivityIndicator color="#ffffff" />
+        <View style={styles.searchBox}>
+          <TextInput
+            autoCapitalize="words"
+            clearButtonMode="while-editing"
+            onChangeText={setQuery}
+            onSubmitEditing={handleSearch}
+            placeholder="输入城市，例如 盘锦 或 Panjin"
+            placeholderTextColor="rgba(255,255,255,0.62)"
+            returnKeyType="search"
+            style={styles.input}
+            value={query}
+          />
+          <Pressable style={styles.searchButton} onPress={handleSearch}>
+            <Text style={styles.searchButtonText}>搜索</Text>
+          </Pressable>
         </View>
-      ) : (
-        <FlatList
-          contentContainerStyle={styles.listContent}
-          data={results}
-          keyExtractor={(item) => `${item.name}-${item.country}-${item.lat}-${item.lon}`}
-          renderItem={({ item }) => (
-            <Pressable style={styles.resultRow} onPress={() => handleAddCity(item)}>
-              <View style={styles.resultTextBlock}>
-                <Text style={styles.cityName}>
-                  {getSearchResultDisplayName(item, resultsPreferChinese)}
-                </Text>
-                <Text style={styles.cityMeta}>
-                  {getSearchResultMeta(item, resultsPreferChinese)}
-                </Text>
-              </View>
-              <Text style={styles.addText}>添加</Text>
-            </Pressable>
-          )}
-          ListFooterComponent={
-            <AddedCitiesSection
-              cities={cities}
-              cityWeatherById={cityWeatherById}
-              onSelectCity={handleSelectAddedCity}
-            />
-          }
-          showsVerticalScrollIndicator={false}
-        />
-      )}
-    </ImageBackground>
+
+        {message ? <Text style={styles.message}>{message}</Text> : null}
+
+        {isSearching ? (
+          <View style={styles.loading}>
+            <ActivityIndicator color="#ffffff" />
+          </View>
+        ) : (
+          <FlatList
+            contentContainerStyle={styles.listContent}
+            data={results}
+            keyExtractor={(item) => `${item.name}-${item.country}-${item.lat}-${item.lon}`}
+            renderItem={({ item }) => (
+              <Pressable style={styles.resultRow} onPress={() => handleAddCity(item)}>
+                <View style={styles.resultTextBlock}>
+                  <Text style={styles.cityName}>
+                    {getSearchResultDisplayName(item, resultsPreferChinese)}
+                  </Text>
+                  <Text style={styles.cityMeta}>
+                    {getSearchResultMeta(item, resultsPreferChinese)}
+                  </Text>
+                </View>
+                <Text style={styles.addText}>添加</Text>
+              </Pressable>
+            )}
+            ListFooterComponent={
+              <AddedCitiesSection
+                cities={cities}
+                cityWeatherById={cityWeatherById}
+                onSelectCity={handleSelectAddedCity}
+              />
+            }
+            showsVerticalScrollIndicator={false}
+          />
+        )}
+      </View>
+    </View>
   );
 }
 
@@ -234,6 +232,13 @@ function getAddedCityName(city: City) {
 
 const styles = StyleSheet.create({
   container: {
+    backgroundColor: '#1f2937',
+    flex: 1,
+    minHeight: '100%',
+    overflow: 'hidden',
+    width: '100%',
+  },
+  content: {
     flex: 1,
     paddingHorizontal: 20,
     paddingTop: 64,
